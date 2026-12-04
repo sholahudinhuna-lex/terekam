@@ -220,7 +220,7 @@ tbody tr:hover{background:#F4F9FF}
       <h1 id="title">Ringkasan</h1>
       <label class="sbox" id="sbox"><input id="gq" type="text" placeholder="Cari klien atau kode booking" aria-label="Pencarian cepat"></label>
       <div class="prof">
-        <button class="av" data-act="profile" aria-label="Menu profil"><i>R</i><span>Admin Raka</span></button>
+        <button class="av" data-act="profile" aria-label="Menu profil"><i>R</i><span>Admin Aleks</span></button>
         <div class="dd" id="dd">
           <a class="cl" href="index.html" target="_blank" id="ddSite"></a>
           <button data-act="clearall" id="ddClear"></button>
@@ -400,7 +400,7 @@ function vOverview(){
  const td=addD(0),wk=addD(7);
  const soon=B.filter(b=>b.status==="terjadwal"&&b.dt>=td&&b.dt<=wk).sort((a,b)=>a.dt.localeCompare(b.dt));
  const kpi=(i,l,v,sub,f)=>`<button class="card kpi" data-act="goto" data-v="booking" data-f="${f}"><span class="ki">${ic(i)}</span><small>${l}</small><b>${v}</b><em>${sub}</em></button>`;
- return `<div class="ph"><div><h2>Halo, Admin Raka</h2><p>${fD(td,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p></div></div>
+ return `<div class="ph"><div><h2>Halo, Admin Aleks</h2><p>${fD(td,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p></div></div>
  <div class="kg">
   ${kpi("cash","Total Pendapatan Bulan Ini",rp(rev),waiting?"+ "+rp(waiting)+" menunggu verifikasi":"dari pembayaran terverifikasi","terjadwal")}
   ${kpi("book","Booking Aktif",c("terjadwal"),"jadwal terkunci","terjadwal")}
@@ -643,7 +643,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
 /* ---------- Start ---------- */
 async function enter(silent){
  $("#login").classList.remove("on");$("#app").classList.add("on");authed=true;
- try{await init();render();if(!silent)toast("Selamat datang, Admin Raka")}
+ try{await init();render();if(!silent)toast("Selamat datang, Admin Aleks")}
  catch(err){toast("Gagal memuat data: "+((err&&err.message)||err),"e");toLogin("Gagal memuat data. Cek config.js dan setup SQL di Supabase.")}
 }
 $("#burger").innerHTML=ic("menu");
