@@ -57,8 +57,11 @@ create table if not exists public.bookings (
   proof_path text not null default '',
   source text not null default 'web',
   ip_hash text not null default '',
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  verified_at timestamptz
 );
+-- (untuk database yang sudah dibuat sebelumnya)
+alter table public.bookings add column if not exists verified_at timestamptz;
 
 -- 2) Keamanan (Row Level Security)
 alter table public.packages  enable row level security;
